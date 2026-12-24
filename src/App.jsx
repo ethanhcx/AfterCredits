@@ -1,10 +1,22 @@
-import { Routes, Route } from 'react-router-dom'
+import { Link, Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer'
+import Header from './components/Header'
+import FilmPage from './pages/FilmPage'
+import SearchPage from './pages/SearchPage'
 
 function App() {
   return (
-    <Routes>
-      <Route path="*" element={<h1>AfterCredits</h1>} />
-    </Routes>
+    <>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<SearchPage />} />
+          <Route path="/film/:id" element={<FilmPage />} />
+          <Route path="*" element={<p>This page doesn’t exist. <Link to="/">Find a film</Link></p>} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
   )
 }
 

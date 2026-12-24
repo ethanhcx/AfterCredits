@@ -15,7 +15,7 @@ function SearchBar({ initialQuery, onSearch }) {
         <input
           id="film-search"
           type="search"
-          placeholder="Film title"
+          placeholder="Title..."
           value={text}
           onChange={(event) => setText(event.target.value)}
         />

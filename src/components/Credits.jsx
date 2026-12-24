@@ -4,7 +4,6 @@ function Credits({ credits }) {
 
   const rows = [
     { role: 'Directed by', name: director?.name },
-    ...credits.cast.slice(0, 4).map((actor) => ({ role: actor.character, name: actor.name })),
     { role: 'Music by', name: composer?.name },
   ].filter((row) => row.name)
 

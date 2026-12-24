@@ -108,7 +108,7 @@ main {
   border: 0;
   background: none;
   color: var(--text);
-  font: 700 clamp(44px, 8vw, 96px) / 1.1 var(--font-title);
+  font: 700 clamp(44px, 8vw, 75px) / 1.1 var(--font-title);
 }
 
 .search-bar input::placeholder {
@@ -247,4 +247,49 @@ main {
 .credits dd {
   margin: 0;
   font: 700 clamp(28px, 3.4vw, 40px) / 1.05 var(--font-title);
+}
+
+/* Hover float: the search button and posters lift up and cast a shadow */
+.button,
+.poster {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.35);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.film-card:hover .poster,
+.film-card:focus-visible .poster,
+.film-page .poster:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 28px rgb(0 0 0 / 0.45);
+}
+
+/* Keep the title and year above the poster's shadow */
+.film-card h2,
+.film-card p {
+  position: relative;
+  z-index: 1;
+}
+
+/* Skip the movement for anyone who has turned on Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .poster {
+    transition: none;
+  }
+
+  .button:hover,
+  .film-card:hover .poster,
+  .film-card:focus-visible .poster,
+  .film-page .poster:hover {
+    transform: none;
+  }
 }

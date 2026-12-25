@@ -1,47 +1,36 @@
-import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { getPopularMovies, searchMovies } from '../api/tmdb'
-import FilmGrid from '../components/FilmGrid'
+import FilmRow from '../components/FilmRow'
 import SearchBar from '../components/SearchBar'
+import SearchResults from '../components/SearchResults'
+
+// Each "list" matches a TMDB address, e.g. /movie/top_rated
+const ROWS = [
+  { title: 'Popular', list: 'popular' },
+  { title: 'In cinemas now', list: 'now_playing' },
+  { title: 'Coming soon', list: 'upcoming' },
+  { title: 'Top rated', list: 'top_rated' },
+]
 
 function SearchPage() {
   // The search lives in the URL (/?q=alien), so the back button and refresh keep it.
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('q') ?? ''
 
-  const [result, setResult] = useState(null)
-
-  useEffect(() => {
-    let ignore = false // stops a slow, older search replacing a newer one
-
-    const films = query ? searchMovies(query) : getPopularMovies()
-    films
-      .then((films) => !ignore && setResult({ query, films }))
-      .catch((error) => !ignore && setResult({ query, error: error.message }))
-
-    return () => {
-      ignore = true
-    }
-  }, [query])
-
-  // Still loading until the result we hold belongs to the current search.
-  const loading = result?.query !== query
-
   return (
     <>
+      {/* Changing "key" makes React start the component fresh for each new search */}
       <SearchBar
-        key={query}
+        key={`bar-${query}`}
         initialQuery={query}
         onSearch={(text) => setSearchParams(text ? { q: text } : {})}
       />
-      <h1 className="results-heading">{query ? `Results for “${query}”` : 'Popular films'}</h1>
+      <h1 className="results-heading">{query ? `Results for “${query}”` : 'Explore films'}</h1>
 
-      {loading && <p role="status">Loading films…</p>}
-      {!loading && result.error && <p role="alert">{result.error}</p>}
-      {!loading && result.films?.length === 0 && (
-        <p>No films match that title. Check the spelling or try a shorter search.</p>
+      {query ? (
+        <SearchResults key={`results-${query}`} query={query} />
+      ) : (
+        ROWS.map((row) => <FilmRow key={row.list} title={row.title} list={row.list} />)
       )}
-      {!loading && result.films?.length > 0 && <FilmGrid films={result.films} />}
     </>
   )
 }

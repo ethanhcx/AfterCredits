@@ -24,8 +24,10 @@ export async function searchMovies(query) {
   return data.results
 }
 
-export async function getPopularMovies() {
-  const data = await request('/movie/popular')
+// list is one of TMDB's ready-made lists: popular, now_playing, upcoming or top_rated.
+// region makes "in cinemas" and "coming soon" use UK release dates.
+export async function getFilmList(list) {
+  const data = await request(`/movie/${list}`, { region: 'GB' })
   return data.results
 }
 

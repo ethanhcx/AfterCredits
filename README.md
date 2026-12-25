@@ -1,16 +1,100 @@
-# React + Vite
+# AfterCredits
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A film tracker inspired by Letterboxd. Search for films, explore what's popular, and keep lists of what you want to watch and what you've seen.
 
-Currently, two official plugins are available:
+Built with React and the [TMDB API](https://developer.themoviedb.org/docs).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Search** for films by title
+- **Explore** swipeable rows of popular, top rated, current and upcoming films
+- **Film pages** with the poster, description, genres, running time, director and composer
+- **Watchlist and Watched lists**, saved in the browser so they survive a refresh
+- **Star ratings** out of five (not saved yet)
+- Works on desktop and mobile, with keyboard and reduced motion support
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+- React 19
+- React Router 6
+- Vite
+- Plain CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it locally
+
+You'll need [Node.js](https://nodejs.org) 22.12 or later and a free TMDB account.
+
+1. Clone the repo and install the packages:
+
+   ```bash
+   git clone https://github.com/ethanhcx/AfterCredits.git
+   cd AfterCredits
+   npm install
+   ```
+
+2. Get an **API Read Access Token** from your [TMDB API settings](https://www.themoviedb.org/settings/api).
+
+3. Create a file called `.env` in the top folder, next to `package.json`:
+
+   ```
+   VITE_TMDB_TOKEN=your_read_access_token
+   ```
+
+   Git ignores this file, so your token won't be committed.
+
+4. Start the app and open <http://localhost:5173>:
+
+   ```bash
+   npm run dev
+   ```
+
+### Other commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the site into `dist` |
+| `npm run preview` | Runs the built site locally |
+| `npm run lint` | Checks the code with ESLint |
+
+## Project structure
+
+```
+src/
+├── api/          TMDB requests
+├── components/   Reusable pieces such as FilmCard, FilmRow and StarRating
+├── context/      The watchlist and watched lists, shared across the app
+├── pages/        Search, film, watchlist and watched pages
+├── App.jsx       Layout and routes
+└── index.css     All styles
+```
+
+`FilmsProvider` holds both lists and saves them to local storage whenever they change. Components read and update them with the `useFilms` hook.
+
+## Deploying to Render
+
+Create a **Static Site** with these settings:
+
+| Setting | Value |
+|---|---|
+| Root Directory | Leave blank |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+| Environment variable | `VITE_TMDB_TOKEN` |
+| Rewrite rule | `/*` to `/index.html` |
+
+The rewrite rule lets pages such as `/watchlist` load when they're refreshed.
+
+## Known limitations
+
+- Lists are saved in one browser only, so they don't sync between devices.
+- The TMDB token is included in the built site, so visitors can find it. A small backend would keep it private.
+
+## Next steps
+
+- [ ] Save star ratings and show them on the Watched page
+- [ ] Move TMDB requests to a backend
+- [ ] Add rows by genre
+
+## Credits
+
+Film data and images come from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB.

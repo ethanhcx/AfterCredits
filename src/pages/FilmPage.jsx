@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { getMovie } from '../api/tmdb'
+import BackButton from '../components/BackButton'
 import Credits from '../components/Credits'
 import Poster from '../components/Poster'
 import StarRating from '../components/StarRating'
@@ -24,7 +25,14 @@ function FilmPage() {
     }
   }, [id])
 
-  if (error) return <p role="alert">{error}</p>
+  if (error) {
+    return (
+      <>
+        <BackButton />
+        <p role="alert">{error}</p>
+      </>
+    )
+  }
   if (!film) return <p role="status">Loading film…</p>
 
   const facts = [
@@ -35,6 +43,7 @@ function FilmPage() {
 
   return (
     <>
+      <BackButton />
       <article className="film-page">
         <Poster film={film} size="w500" />
         <div className="film-info">

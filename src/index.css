@@ -342,3 +342,108 @@ main {
   background: transparent;
   color: var(--text);
 }
+
+/* Swipeable film rows on the search page */
+.film-row-section {
+  margin-bottom: 28px;
+}
+
+.film-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.film-row-header h2 {
+  font: 700 28px/1.1 var(--font-title);
+}
+
+.film-row-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.film-row-arrows button {
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font: 600 28px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.film-row-arrows button:hover:enabled {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.film-row-arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The padding leaves room for the hover float, which would be cut off otherwise.
+   The matching negative side margins keep the posters lined up with the heading. */
+.film-row {
+  display: flex;
+  gap: 24px;
+  margin: 0 -20px;
+  padding: 16px 20px 24px;
+  overflow-x: auto;
+  scroll-padding-inline: 20px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.film-row li {
+  flex: 0 0 148px;
+  scroll-snap-align: start;
+}
+
+/* Holds the row's space while it loads, so the page doesn't jump */
+.film-row-loading {
+  min-height: 340px;
+  padding-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .film-row {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Back button on the film page */
+.back-button {
+  min-height: 44px;
+  margin: -16px 0 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 17px/1 var(--font-body);
+  cursor: pointer;
+  transition: color 200ms ease-out;
+}
+
+.back-button span {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 24px;
+  transition: transform 200ms ease-out;
+}
+
+.back-button:hover {
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back-button:hover span {
+    transform: translateX(-4px);
+  }
+}

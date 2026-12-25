@@ -1,3 +1,14 @@
+:root {
+  --bg: #0f3b3f;
+  --bg-dark: #0b2f33;
+  --text: #e9f1ec;
+  --muted: #a9c4c0;
+  --line: #5e8a88;
+  --gold: #f2b84b;
+  --font-body: 'Sofia Sans', sans-serif;
+  --font-title: 'Sofia Sans Extra Condensed', sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -6,4 +17,328 @@
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 var(--font-body);
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--bg-dark);
+  font: 700 17px var(--font-body);
+  cursor: pointer;
+}
+
+/* Layout */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header,
+main,
+.footer {
+  padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1184px) / 2));
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 14px;
+  background: var(--bg-dark);
+}
+
+.header-logo {
+  font: 800 32px/1 var(--font-title);
+  text-decoration: none;
+  transition: color 200ms ease-out, transform 200ms ease-out;
+}
+
+.header-logo:hover,
+.header-logo:focus-visible {
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.header-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.header-nav a {
+  padding-block: 8px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  border-color: var(--line);
+}
+
+/* NavLink adds the "active" class to the link for the current page */
+.header-nav a.active {
+  border-color: var(--gold);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  padding-block: 40px 64px;
+}
+
+.footer {
+  padding-block: 20px;
+  background: var(--bg-dark);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Search */
+.search-bar label {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0 8px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 700 clamp(44px, 8vw, 75px) / 1.1 var(--font-title);
+}
+
+.search-bar input::placeholder {
+  color: #8fb3af;
+  opacity: 1;
+}
+
+.search-bar input:focus-visible {
+  outline: none;
+}
+
+.search-bar-row:has(input:focus-visible) {
+  border-color: var(--text);
+}
+
+.results-heading {
+  margin: 32px 0 20px;
+  font: 700 32px/1.1 var(--font-title);
+}
+
+/* Films */
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, calc(50% - 12px)), 1fr));
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.film-card {
+  display: block;
+  text-decoration: none;
+}
+
+.film-card h2 {
+  margin-top: 12px;
+  font: 700 24px/1.05 var(--font-title);
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--bg-dark);
+}
+
+.poster-missing {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+/* Film page */
+.film-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px clamp(32px, 5vw, 64px);
+}
+
+.film-page .poster {
+  flex: 0 1 380px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.film-info {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.film-info h1 {
+  font: 700 clamp(56px, 8.5vw, 112px) / 0.92 var(--font-title);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.film-info h1 + p {
+  margin-top: 16px;
+}
+
+.film-info h2 {
+  margin-top: 32px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.film-overview {
+  max-width: 58ch;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.star-rating {
+  display: flex;
+  margin-left: -6px;
+}
+
+.star {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--line);
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.star-filled {
+  color: var(--gold);
+}
+
+.credits {
+  display: grid;
+  gap: 10px;
+  margin: 72px 0 0;
+}
+
+.credits-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: baseline;
+  column-gap: clamp(16px, 3vw, 32px);
+}
+
+.credits dt {
+  color: var(--muted);
+  text-align: right;
+}
+
+.credits dd {
+  margin: 0;
+  font: 700 clamp(28px, 3.4vw, 40px) / 1.05 var(--font-title);
+}
+
+/* Hover float: the search button and posters lift up and cast a shadow */
+.button,
+.poster {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.35);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.film-card:hover .poster,
+.film-card:focus-visible .poster {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 28px rgb(0 0 0 / 0.45);
+}
+
+/* Keep the title and year above the poster's shadow */
+.film-card h2,
+.film-card p {
+  position: relative;
+  z-index: 1;
+}
+
+/* Skip the movement for anyone who has turned on Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .header-logo,
+  .button,
+  .poster {
+    transition: none;
+  }
+
+  .header-logo:hover,
+  .header-logo:focus-visible,
+  .button:hover,
+  .film-card:hover .poster,
+  .film-card:focus-visible .poster {
+    transform: none;
+  }
+}
+
+/* Watchlist and watched buttons */
+.list-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button-outline {
+  padding: 0 22px;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--text);
 }

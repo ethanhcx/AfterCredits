@@ -165,8 +165,8 @@ main {
 /* Films */
 .film-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(200px, calc(50% - 12px)), 1fr));
-  gap: 40px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, calc(50% - 12px)), 1fr));
+  gap: 32px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -179,7 +179,7 @@ main {
 
 .film-card h2 {
   margin-top: 12px;
-  font: 700 28px/1.05 var(--font-title);
+  font: 700 24px/1.05 var(--font-title);
 }
 
 .poster {
@@ -326,4 +326,19 @@ main {
   .film-card:focus-visible .poster {
     transform: none;
   }
+}
+
+/* Watchlist and watched buttons */
+.list-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.button-outline {
+  padding: 0 22px;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--text);
 }

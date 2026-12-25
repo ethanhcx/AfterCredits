@@ -66,13 +66,46 @@ main,
 }
 
 .header {
-  padding-block: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 14px;
   background: var(--bg-dark);
 }
 
 .header-logo {
   font: 800 32px/1 var(--font-title);
   text-decoration: none;
+  transition: color 200ms ease-out, transform 200ms ease-out;
+}
+
+.header-logo:hover,
+.header-logo:focus-visible {
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.header-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.header-nav a {
+  padding-block: 8px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  border-color: var(--line);
+}
+
+/* NavLink adds the "active" class to the link for the current page */
+.header-nav a.active {
+  border-color: var(--gold);
 }
 
 main {
@@ -266,8 +299,7 @@ main {
 }
 
 .film-card:hover .poster,
-.film-card:focus-visible .poster,
-.film-page .poster:hover {
+.film-card:focus-visible .poster {
   transform: translateY(-8px);
   box-shadow: 0 16px 28px rgb(0 0 0 / 0.45);
 }
@@ -281,15 +313,17 @@ main {
 
 /* Skip the movement for anyone who has turned on Reduce Motion */
 @media (prefers-reduced-motion: reduce) {
+  .header-logo,
   .button,
   .poster {
     transition: none;
   }
 
+  .header-logo:hover,
+  .header-logo:focus-visible,
   .button:hover,
   .film-card:hover .poster,
-  .film-card:focus-visible .poster,
-  .film-page .poster:hover {
+  .film-card:focus-visible .poster {
     transform: none;
   }
 }

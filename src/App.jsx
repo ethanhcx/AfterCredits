@@ -12,6 +12,8 @@ function App() {
         <Routes>
           <Route path="/" element={<SearchPage />} />
           <Route path="/film/:id" element={<FilmPage />} />
+          <Route path="/watchlist" />
+          <Route path="/watched"/>
           <Route path="*" element={<p>This page doesn’t exist. <Link to="/">Find a film</Link></p>} />
         </Routes>
       </main>

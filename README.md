@@ -10,7 +10,7 @@ Built with React and the [TMDB API](https://developer.themoviedb.org/docs).
 - **Explore** swipeable rows of popular, top rated, current and upcoming films
 - **Film pages** with the poster, description, genres, running time, director and composer
 - **Watchlist and Watched lists**, saved in the browser so they survive a refresh
-- **Star ratings** out of five (not saved yet)
+- **Star ratings** out of five, saved with your watched films and shown on the Watched page
 - Works on desktop and mobile, with keyboard and reduced motion support
 
 ## Built with
@@ -68,7 +68,7 @@ src/
 └── index.css     All styles
 ```
 
-`FilmsProvider` holds both lists and saves them to local storage whenever they change. Components read and update them with the `useFilms` hook.
+`FilmsProvider` holds both lists, including your ratings, and saves them to local storage whenever they change. Components read and update them with the `useFilms` hook.
 
 ## Deploying to Render
 
@@ -86,12 +86,11 @@ The rewrite rule lets pages such as `/watchlist` load when they're refreshed.
 
 ## Known limitations
 
-- Lists are saved in one browser only, so they don't sync between devices.
+- Lists and ratings are saved in one browser only, so they don't sync between devices.
 - The TMDB token is included in the built site, so visitors can find it. A small backend would keep it private.
 
 ## Next steps
 
-- [ ] Save star ratings and show them on the Watched page
 - [ ] Move TMDB requests to a backend
 - [ ] Add rows by genre
 

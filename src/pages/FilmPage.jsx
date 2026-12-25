@@ -6,12 +6,13 @@ import Credits from '../components/Credits'
 import Poster from '../components/Poster'
 import StarRating from '../components/StarRating'
 import ListButtons from '../components/ListButtons'
+import { useFilms } from '../context/FilmsContext'
 
 function FilmPage() {
   const { id } = useParams()
   const [film, setFilm] = useState(null)
   const [error, setError] = useState(null)
-  const [rating, setRating] = useState(0) // TODO: save this with the watched list
+  const { getRating, rateFilm } = useFilms()
 
   useEffect(() => {
     let ignore = false
@@ -52,7 +53,7 @@ function FilmPage() {
           <p className="film-overview">{film.overview || 'TMDB has no description for this film yet.'}</p>
           <ListButtons film={film}/>
           <h2>Your rating</h2>
-          <StarRating rating={rating} onRate={setRating} />
+          <StarRating rating={getRating(film.id)} onRate={(rating) => rateFilm(film, rating)} />
         </div>
       </article>
       <Credits credits={film.credits} />

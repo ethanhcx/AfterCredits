@@ -40,6 +40,11 @@ function FilmsProvider({ children }) {
     return watched.some((film) => film.id === id);
   }
 
+  // 0 means not rated
+  function getRating(id) {
+    return watched.find((film) => film.id === id)?.rating ?? 0;
+  }
+
   function toggleWatchlist(film) {
     if (isOnWatchlist(film.id)) {
       setWatchlist(watchlist.filter((item) => item.id !== film.id));
@@ -58,6 +63,17 @@ function FilmsProvider({ children }) {
     }
   }
 
+  // The rating is stored on the film in the watched list, so it is saved with it
+  function rateFilm(film, rating) {
+    if (isWatched(film.id)) {
+      setWatched(watched.map((item) => (item.id === film.id ? { ...item, rating } : item)));
+    } else {
+      // You can only rate a film you've seen, so rating it marks it as watched too
+      setWatched([{ ...toSavedFilm(film), rating }, ...watched]);
+      setWatchlist(watchlist.filter((item) => item.id !== film.id));
+    }
+  }
+
   return (
     <FilmsContext.Provider
       value={{
@@ -65,8 +81,10 @@ function FilmsProvider({ children }) {
         watched,
         isOnWatchlist,
         isWatched,
+        getRating,
         toggleWatchlist,
         toggleWatched,
+        rateFilm,
       }}
     >
       {children}

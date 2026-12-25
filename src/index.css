@@ -447,3 +447,10 @@ main {
     transform: translateX(-4px);
   }
 }
+
+/* Your rating, shown on the cards on the Watched page */
+.card-rating {
+  color: var(--line);
+  font-size: 20px;
+  line-height: 1.3;
+}
